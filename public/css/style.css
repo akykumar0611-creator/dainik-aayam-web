@@ -427,12 +427,42 @@ a:hover {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
 .article-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(26, 30, 36, 0.08);
+  box-shadow: 0 8px 22px rgba(26, 30, 36, 0.08);
+  border-color: #cfc6b7;
+}
+
+.text-card {
+  border-top: 3px solid var(--accent-navy);
+}
+
+.text-card:hover {
+  border-top-color: var(--accent-crimson);
+}
+
+.text-card .card-body {
+  padding: 22px 22px 20px;
+}
+
+.text-card .card-title {
+  font-size: 1.2rem;
+  line-height: 1.46;
+  margin-bottom: 10px;
+}
+
+.text-card .card-excerpt {
+  font-size: 0.93rem;
+  line-height: 1.72;
+  margin-bottom: 16px;
+}
+
+.text-card .meta-line {
+  padding-top: 12px;
+  border-top: 1px solid var(--bg-subtle);
 }
 
 .card-media {

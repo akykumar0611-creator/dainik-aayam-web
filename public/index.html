@@ -76,7 +76,7 @@
           </svg>
           <h1 class="masthead-title">दैनिक आयाम</h1>
         </a>
-        <p class="masthead-tagline">तथ्य के साथ, भारत की बात</p>
+        <p class="masthead-tagline">हर खबर, सही संदर्भ</p>
         <span class="masthead-org">Kalparyn Group</span>
       </div>
     </div>
@@ -97,8 +97,8 @@
   </header>
 
   <main class="container main-section">
-    <!-- Hero Broadsheet Lead -->
-    <section class="hero-lead" aria-label="प्रमुख व्याख्या">
+    <!-- Hero Broadsheet Lead (Only Important Lead News Has Photo) -->
+    <section class="hero-lead" aria-label="प्रमुख समाचार">
       <a href="/articles/bharat-sansad-vidhayi-prakriya.html" class="hero-card">
         <div class="hero-media">
           <img src="/images/cover-parliament.jpg" width="1280" height="720" alt="नई दिल्ली स्थित भारत का संसद भवन" loading="eager">
@@ -117,7 +117,7 @@
         </div>
       </a>
 
-      <aside class="side-briefs" aria-label="प्रमुख खबरें">
+      <aside class="side-briefs" aria-label="ताज़ा व प्रमुख खबरें">
         <h2 class="section-label">ताज़ा व प्रमुख खबरें</h2>
 
         <article class="brief-item">
@@ -143,7 +143,7 @@
       </aside>
     </section>
 
-    <!-- Category Filter & News Grid -->
+    <!-- Category Filter & Clean Typography-First News Grid -->
     <section id="news" aria-label="सभी प्रमुख खबरें">
       <div class="filter-bar" role="tablist" aria-label="श्रेणी के अनुसार फ़िल्टर करें">
         <button class="filter-btn active" type="button" data-filter="all">सभी खबरें</button>
@@ -154,13 +154,8 @@
         <button class="filter-btn" type="button" data-filter="science">विज्ञान व तकनीक</button>
       </div>
 
-      <div class="articles-grid">
-        <article class="article-card" data-category="governance">
-          <a href="/articles/bharat-sansad-vidhayi-prakriya.html">
-            <div class="card-media">
-              <img src="/images/cover-parliament.jpg" width="1280" height="720" alt="संसद भवन वास्तुकला" loading="lazy">
-            </div>
-          </a>
+      <div class="articles-grid text-first-grid">
+        <article class="article-card text-card" data-category="governance">
           <div class="card-body">
             <span class="kicker">भारत</span>
             <h3 class="card-title"><a href="/articles/bharat-sansad-vidhayi-prakriya.html">भारत में कानून कैसे बनता है: संसद की विधायी प्रक्रिया</a></h3>
@@ -169,12 +164,7 @@
           </div>
         </article>
 
-        <article class="article-card" data-category="economy">
-          <a href="/articles/rbi-maudrik-niti-repo-dar.html">
-            <div class="card-media">
-              <img src="/images/cover-rbi-economy.jpg" width="1280" height="720" alt="केंद्रीय बैंक और वित्तीय संस्थान भवन" loading="lazy">
-            </div>
-          </a>
+        <article class="article-card text-card" data-category="economy">
           <div class="card-body">
             <span class="kicker">अर्थव्यवस्था</span>
             <h3 class="card-title"><a href="/articles/rbi-maudrik-niti-repo-dar.html">रेपो दर और मौद्रिक नीति समिति: मुद्रास्फीति व ब्याज दरों का गणित</a></h3>
@@ -183,12 +173,7 @@
           </div>
         </article>
 
-        <article class="article-card" data-category="law">
-          <a href="/articles/samvidhan-nyayik-samiksha.html">
-            <div class="card-media">
-              <img src="/images/cover-judiciary.jpg" width="1280" height="720" alt="न्यायालय के बलुआ पत्थर के स्तंभ और गलियारा" loading="lazy">
-            </div>
-          </a>
+        <article class="article-card text-card" data-category="law">
           <div class="card-body">
             <span class="kicker">न्यायालय व कानून</span>
             <h3 class="card-title"><a href="/articles/samvidhan-nyayik-samiksha.html">संविधान में न्यायिक समीक्षा: अनुच्छेद 13, 32 और मूल ढाँचा</a></h3>
@@ -197,12 +182,7 @@
           </div>
         </article>
 
-        <article class="article-card" data-category="global">
-          <a href="/articles/bharat-vaishvik-vyapar-wto.html">
-            <div class="card-media">
-              <img src="/images/cover-diplomacy.jpg" width="1280" height="720" alt="अंतरराष्ट्रीय कूटनीतिक सम्मेलन कक्ष" loading="lazy">
-            </div>
-          </a>
+        <article class="article-card text-card" data-category="global">
           <div class="card-body">
             <span class="kicker">विश्व</span>
             <h3 class="card-title"><a href="/articles/bharat-vaishvik-vyapar-wto.html">विश्व व्यापार संगठन (WTO) के नियम और भारत की व्यापार नीति</a></h3>
@@ -211,12 +191,7 @@
           </div>
         </article>
 
-        <article class="article-card" data-category="science">
-          <a href="/articles/bharat-antariksh-isro-mission.html">
-            <div class="card-media">
-              <img src="/images/cover-science-space.jpg" width="1280" height="720" alt="भोर के समय उपग्रह एंटीना और अंतरिक्ष अनुसंधान केंद्र" loading="lazy">
-            </div>
-          </a>
+        <article class="article-card text-card" data-category="science">
           <div class="card-body">
             <span class="kicker">विज्ञान व तकनीक</span>
             <h3 class="card-title"><a href="/articles/bharat-antariksh-isro-mission.html">भारत का अंतरिक्ष कार्यक्रम: प्रक्षेपण यान, उपग्रह और सार्वजनिक उपयोगिता</a></h3>
