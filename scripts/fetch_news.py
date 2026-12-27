@@ -114,6 +114,50 @@ def parse_feed(feed_cfg: dict) -> list[dict]:
     return items
 
 
+def rewrite_in_hindi_with_groq(item: dict, api_key: str) -> dict:
+    """Rewrite official source item into crisp, original Hindi headline + summary via Groq API."""
+    prompt = (
+        "You are a senior Hindi news editor for Dainik Aayam (India-focused news publication). "
+        "Rewrite the following official government/regulatory press release into a crisp, neutral, "
+        "factual Hindi news headline and a 2-sentence Hindi summary. "
+        "Never copy any external media outlet or invent facts. Cite the official source naturally if helpful.\n\n"
+        f"Source: {item['source_name']}\n"
+        f"Original Title: {item['title']}\n"
+        f"Original Details: {item['excerpt']}\n\n"
+        'Respond strictly in valid JSON: {"title": "...", "excerpt": "..."}'
+    )
+    payload = {
+        "model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.2,
+        "response_format": {"type": "json_object"},
+    }
+    req = urllib.request.Request(
+        "https://api.groq.com/openai/v1/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        content = body["choices"][0]["message"]["content"]
+        parsed = json.loads(content)
+        hi_title = clean_text(parsed.get("title", ""))
+        hi_excerpt = clean_text(parsed.get("excerpt", ""))
+        if hi_title and hi_excerpt:
+            item["title"] = hi_title
+            item["excerpt"] = hi_excerpt
+            item["ai_rewritten"] = True
+    except Exception as exc:
+        print(f"[WARN] Groq rewrite skipped for {item['id']}: {exc}")
+    return item
+
+
 def main():
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     if DATA_FILE.exists():
@@ -150,6 +194,13 @@ def main():
     if not new_items:
         print("[INFO] No new unique items found.")
         return
+
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if groq_key:
+        print(f"[INFO] Rewriting {len(new_items)} items into crisp Hindi via Groq API...")
+        new_items = [rewrite_in_hindi_with_groq(item, groq_key) for item in new_items]
+    else:
+        print("[INFO] GROQ_API_KEY not set — saving raw official-source items.")
 
     merged = new_items + existing_articles
     payload = {

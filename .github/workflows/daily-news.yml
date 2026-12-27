@@ -24,6 +24,7 @@ jobs:
       - name: Fetch official primary-source news (max 20/day)
         env:
           DAILY_LIMIT: "20"
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python3 scripts/fetch_news.py
 
       - name: Commit & push new stories if updated
