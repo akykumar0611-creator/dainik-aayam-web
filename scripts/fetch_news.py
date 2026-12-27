@@ -183,14 +183,17 @@ def main():
     seen_ids = {a.get("id") for a in existing_articles}
     today_iso = datetime.date.today().isoformat()
     today_count = sum(1 for a in existing_articles if a.get("date") == today_iso)
-    remaining = max(0, DAILY_LIMIT - today_count)
-    max_per_run = int(os.environ.get("MAX_PER_RUN", str(DAILY_LIMIT)))
-    target_count = min(remaining, max_per_run)
-
-    print(f"[INFO] Today ({today_iso}) count: {today_count}/{DAILY_LIMIT}. Remaining slots: {remaining}. Target this run: {target_count}")
-    if target_count == 0:
-        print("[INFO] Daily limit reached. Skipping new additions.")
-        return
+    if DAILY_LIMIT > 0:
+        remaining = max(0, DAILY_LIMIT - today_count)
+        max_per_run = int(os.environ.get("MAX_PER_RUN", str(DAILY_LIMIT)))
+        target_count = min(remaining, max_per_run)
+        print(f"[INFO] Today ({today_iso}) count: {today_count}/{DAILY_LIMIT}. Remaining: {remaining}. Target this run: {target_count}")
+        if target_count == 0:
+            print("[INFO] Daily limit reached. Skipping new additions.")
+            return
+    else:
+        target_count = int(os.environ.get("MAX_PER_RUN", "1"))
+        print(f"[INFO] Today ({today_iso}) count: {today_count} (no daily cap). Target this run: {target_count}")
 
     new_items = []
     for feed in FEEDS:
