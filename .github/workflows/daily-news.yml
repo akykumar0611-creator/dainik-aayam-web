@@ -1,0 +1,39 @@
+name: Daily Official News Fetch
+
+on:
+  schedule:
+    # Runs every 3 hours (UTC) — caps automatically at DAILY_LIMIT=20/day
+    - cron: "0 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch official primary-source news (max 20/day)
+        env:
+          DAILY_LIMIT: "20"
+        run: python3 scripts/fetch_news.py
+
+      - name: Commit & push new stories if updated
+        run: |
+          if [ -n "$(git status --porcelain public/data/news.json)" ]; then
+            git config user.name "Dainik Aayam Bot"
+            git config user.email "contact@dainikaayam.com"
+            git add public/data/news.json
+            git commit -m "chore(news): auto-publish official source updates"
+            git push origin main
+          else
+            echo "No new stories to publish."
+          fi

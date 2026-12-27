@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""
+Dainik Aayam — Automated Official Primary-Source News Fetcher (₹0/month)
+Fetches up to DAILY_LIMIT (default: 20) items/day from official Indian sources ONLY:
+- Press Information Bureau (PIB India) RSS
+- Reserve Bank of India (RBI) Press Releases RSS
+Zero external news agencies or copyrighted media outlets.
+Appends deduplicated entries to public/data/news.json (never deletes old items).
+"""
+
+import datetime
+import hashlib
+import html
+import json
+import os
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_FILE = ROOT / "public" / "data" / "news.json"
+DAILY_LIMIT = int(os.environ.get("DAILY_LIMIT", "20"))
+USER_AGENT = "DainikAayamBot/1.0 (+https://dainikaayam.com/)"
+
+# Official primary-source RSS feeds ONLY
+FEEDS = [
+    {
+        "name": "PIB India (Hindi)",
+        "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3",
+        "default_category": "governance",
+        "default_label": "भारत",
+    },
+    {
+        "name": "PIB India (English)",
+        "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+        "default_category": "governance",
+        "default_label": "भारत",
+    },
+    {
+        "name": "Reserve Bank of India (RBI)",
+        "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+        "default_category": "economy",
+        "default_label": "अर्थव्यवस्था",
+    },
+]
+
+CATEGORY_KEYWORDS = [
+    ("economy", "अर्थव्यवस्था", ["rbi", "repo", "inflation", "gdp", "tax", "gst", "budget", "bank", "rupee", "finance", "बैंक", "अर्थ", "कर", "जीएसटी", "बजट", "मुद्रास्फीति"]),
+    ("law", "न्यायालय व कानून", ["court", "supreme", "high court", "act", "bill", "constitution", "tribunal", "legal", "न्यायालय", "कानून", "संविधान", "विधेयक", "अधिनियम"]),
+    ("science", "विज्ञान व तकनीक", ["isro", "space", "satellite", "ai", "digital", "research", "tech", "science", "इसरो", "अंतरिक्ष", "उपग्रह", "विज्ञान", "तकनीक", "डिजिटल"]),
+    ("global", "विश्व", ["un ", "wto", "summit", "bilateral", "treaty", "embassy", "foreign", "global", "विश्व", "कूटनीति", "समझौता", "विदेश"]),
+]
+
+
+def clean_text(raw: str) -> str:
+    if not raw:
+        return ""
+    text = html.unescape(raw)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def detect_category(title: str, summary: str, default_cat: str, default_label: str):
+    hay = f"{title} {summary}".lower()
+    for cat, label, words in CATEGORY_KEYWORDS:
+        if any(w in hay for w in words):
+            return cat, label
+    return default_cat, default_label
+
+
+def fetch_xml(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.read()
+
+
+def parse_feed(feed_cfg: dict) -> list[dict]:
+    items = []
+    try:
+        raw = fetch_xml(feed_cfg["url"])
+        root = ET.fromstring(raw)
+    except Exception as exc:
+        print(f"[WARN] Failed to fetch {feed_cfg['name']}: {exc}")
+        return items
+
+    for el in root.findall(".//item"):
+        title = clean_text(el.findtext("title", ""))
+        link = clean_text(el.findtext("link", ""))
+        desc = clean_text(el.findtext("description", ""))
+        pub_raw = clean_text(el.findtext("pubDate", ""))
+        if not title or not link:
+            continue
+        item_id = hashlib.sha256(link.encode("utf-8")).hexdigest()[:12]
+        cat, label = detect_category(
+            title, desc, feed_cfg["default_category"], feed_cfg["default_label"]
+        )
+        excerpt = (desc[:220].rsplit(" ", 1)[0] + "…") if len(desc) > 220 else desc
+        today_iso = datetime.date.today().isoformat()
+        items.append(
+            {
+                "id": item_id,
+                "title": title,
+                "excerpt": excerpt or f"आधिकारिक स्रोत ({feed_cfg['name']}) द्वारा जारी ताज़ा सूचना।",
+                "source_name": feed_cfg["name"],
+                "source_url": link,
+                "category": cat,
+                "category_label": label,
+                "date": today_iso,
+                "published_raw": pub_raw,
+            }
+        )
+    return items
+
+
+def main():
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    if DATA_FILE.exists():
+        try:
+            existing = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            existing = {"articles": []}
+    else:
+        existing = {"articles": []}
+
+    existing_articles = existing.get("articles", [])
+    seen_ids = {a.get("id") for a in existing_articles}
+    today_iso = datetime.date.today().isoformat()
+    today_count = sum(1 for a in existing_articles if a.get("date") == today_iso)
+    remaining = max(0, DAILY_LIMIT - today_count)
+
+    print(f"[INFO] Today ({today_iso}) count: {today_count}/{DAILY_LIMIT}. Remaining slots: {remaining}")
+    if remaining == 0:
+        print("[INFO] Daily limit reached. Skipping new additions.")
+        return
+
+    new_items = []
+    for feed in FEEDS:
+        for item in parse_feed(feed):
+            if item["id"] in seen_ids:
+                continue
+            seen_ids.add(item["id"])
+            new_items.append(item)
+            if len(new_items) >= remaining:
+                break
+        if len(new_items) >= remaining:
+            break
+
+    if not new_items:
+        print("[INFO] No new unique items found.")
+        return
+
+    merged = new_items + existing_articles
+    payload = {
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "daily_limit": DAILY_LIMIT,
+        "total_articles": len(merged),
+        "articles": merged,
+    }
+    DATA_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[OK] Added {len(new_items)} new official-source stories. Total: {len(merged)}")
+
+
+if __name__ == "__main__":
+    main()
