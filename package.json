@@ -1,0 +1,10 @@
+{
+  "name": "dainik-aayam-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dainik Aayam (दैनिक आयाम) — Hindi-only primary-source editorial explainer publication under Kalparyn Group",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  }
+}

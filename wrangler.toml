@@ -1,0 +1,10 @@
+# Dainik Aayam — Standalone Cloudflare Worker (Static Assets)
+# Separate from the old `dainik-aayam` Worker.
+# Once live, attach the custom domain `dainikaayam.com` in Cloudflare Dashboard.
+
+name = "dainik-aayam-web"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
