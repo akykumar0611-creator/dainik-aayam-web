@@ -184,9 +184,11 @@ def main():
     today_iso = datetime.date.today().isoformat()
     today_count = sum(1 for a in existing_articles if a.get("date") == today_iso)
     remaining = max(0, DAILY_LIMIT - today_count)
+    max_per_run = int(os.environ.get("MAX_PER_RUN", str(DAILY_LIMIT)))
+    target_count = min(remaining, max_per_run)
 
-    print(f"[INFO] Today ({today_iso}) count: {today_count}/{DAILY_LIMIT}. Remaining slots: {remaining}")
-    if remaining == 0:
+    print(f"[INFO] Today ({today_iso}) count: {today_count}/{DAILY_LIMIT}. Remaining slots: {remaining}. Target this run: {target_count}")
+    if target_count == 0:
         print("[INFO] Daily limit reached. Skipping new additions.")
         return
 
@@ -197,9 +199,9 @@ def main():
                 continue
             seen_ids.add(item["id"])
             new_items.append(item)
-            if len(new_items) >= remaining:
+            if len(new_items) >= target_count:
                 break
-        if len(new_items) >= remaining:
+        if len(new_items) >= target_count:
             break
 
     if not new_items:
