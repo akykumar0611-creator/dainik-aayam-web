@@ -141,39 +141,59 @@ a:hover {
 }
 
 .masthead-brand {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.masthead-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.masthead-emblem {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(27, 36, 48, 0.16);
 }
 
 .masthead-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4.5vw, 3.35rem);
+  font-size: clamp(2.05rem, 4.6vw, 3.2rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--ink-primary);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--accent-navy);
 }
 
 .masthead-title a:hover {
-  color: var(--ink-primary);
+  color: var(--accent-navy);
 }
 
 .masthead-tagline {
-  margin: 6px 0 0;
-  font-size: 0.92rem;
+  margin: 2px 0 0;
+  font-size: 0.96rem;
   color: var(--ink-secondary);
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-weight: 500;
+  letter-spacing: 0.03em;
 }
 
 .masthead-org {
   display: inline-block;
-  margin-top: 8px;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-light);
   font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: var(--accent-crimson);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Navigation Bar */
