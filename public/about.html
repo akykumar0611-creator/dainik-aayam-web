@@ -6,15 +6,23 @@
   <title>हमारे बारे में — दैनिक आयाम</title>
   <link rel="canonical" href="https://dainikaayam.com/about.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container masthead">
       <div class="masthead-brand">
-        <div class="masthead-title"><a href="/">दैनिक आयाम</a></div>
-        <span class="masthead-org">Kalparyn Group का प्रकाशन</span>
+        <a href="/" class="masthead-lockup" aria-label="दैनिक आयाम मुख्य पृष्ठ">
+          <svg class="masthead-emblem" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="10" fill="#1b2430"/>
+            <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#c59b4f" stroke-width="1.5"/>
+            <rect x="8" y="8" width="48" height="48" rx="4" fill="#991b1b"/>
+            <text x="32" y="43" text-anchor="middle" font-family="Noto Serif Devanagari, Georgia, serif" font-size="32" font-weight="700" fill="#faf9f6">आ</text>
+          </svg>
+          <div class="masthead-title">दैनिक आयाम</div>
+        </a>
+        <span class="masthead-org">Kalparyn Group</span>
       </div>
     </div>
     <nav class="nav-bar" aria-label="मुख्य नेविगेशन">
@@ -29,6 +37,9 @@
           <li><a href="/terms.html">नियम व अस्वीकरण</a></li>
           <li><a href="/contact.html">संपर्क</a></li>
         </ul>
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+        </div>
       </div>
     </nav>
   </header>
@@ -38,21 +49,34 @@
       <h1>हमारे बारे में</h1>
       <p class="legal-updated">अद्यतन: 27 दिसंबर 2026 · प्रकाशित: Kalparyn Group</p>
 
-      <p><strong>दैनिक आयाम</strong> (<code>dainikaayam.com</code>) मूल संगठन <strong>Kalparyn Group</strong> के अंतर्गत संचालित एक भारत केंद्रित स्वतंत्र हिंदी समाचार प्रकाशन है। हमारा उद्देश्य देश, राजनीति, अर्थव्यवस्था, राज्यों, न्यायालयों, विज्ञान और विश्व की प्रमुख खबरों को स्पष्ट, सरल और तथ्यपरक हिंदी भाषा में पाठकों तक पहुँचाना है।</p>
+      <p><strong>दैनिक आयाम</strong> (<code>dainikaayam.com</code>) मूल संगठन <strong>Kalparyn Group</strong> के अंतर्गत संचालित एक भारत केंद्रित स्वतंत्र हिंदी समाचार प्रकाशन है।</p>
 
-      <h2>हमारा उद्देश्य</h2>
-      <p>हम भारत के पाठकों के लिए विश्वसनीय, संतुलित और सटीक समाचार रिपोर्टिंग प्रदान करने के लिए प्रतिबद्ध हैं, ताकि हर खबर बिना शोर और पक्षपात के स्पष्ट रूप से समझी जा सके।</p>
-
-      <h2>संपादकीय स्वतंत्रता</h2>
-      <p>दैनिक आयाम किसी भी राजनीतिक दल, सरकारी निकाय या व्यावसायिक समूह से स्वतंत्र है। सभी संपादकीय निर्णय केवल सार्वजनिक हित, तथ्यात्मक सटीकता और आधिकारिक प्राथमिक स्रोतों के आधार पर लिए जाते हैं। वर्तमान में यह मंच पूर्णतः विज्ञापन-मुक्त है।</p>
+      <div class="grid-2x2">
+        <div class="info-card">
+          <h3>हमारा उद्देश्य</h3>
+          <p>भारत, राजनीति, अर्थव्यवस्था, न्यायालय, विज्ञान और विश्व की प्रमुख खबरों को स्पष्ट, संक्षिप्त और सही संदर्भ के साथ प्रस्तुत करना।</p>
+        </div>
+        <div class="info-card">
+          <h3>संपादकीय स्वतंत्रता</h3>
+          <p>किसी भी राजनीतिक दल, सरकारी निकाय या व्यावसायिक समूह से पूर्णतः स्वतंत्र। संपादकीय निर्णय केवल सार्वजनिक हित पर आधारित होते हैं।</p>
+        </div>
+        <div class="info-card">
+          <h3>आधिकारिक प्राथमिक स्रोत</h3>
+          <p>हर रिपोर्ट सरकारी मंत्रालयों, संसद, न्यायालयों, केंद्रीय बैंकों और अंतरराष्ट्रीय संस्थाओं के मूल दस्तावेज़ों पर आधारित है।</p>
+        </div>
+        <div class="info-card">
+          <h3>Kalparyn Group</h3>
+          <p>रेवाड़ी, हरियाणा (भारत) से संचालित स्वतंत्र प्रकाशन समूह। वर्तमान में यह मंच पूर्णतः विज्ञापन-मुक्त है।</p>
+        </div>
+      </div>
 
       <h2>स्वामित्व और संचालन</h2>
       <div class="info-panel">
-        <p><strong>प्रकाशन:</strong> दैनिक आयाम (Dainik Aayam)</p>
-        <p><strong>मूल संगठन:</strong> Kalparyn Group</p>
-        <p><strong>स्वामी एवं संपादक:</strong> Akhil Kumar</p>
-        <p><strong>स्थान:</strong> रेवाड़ी, हरियाणा, भारत</p>
-        <p><strong>संपर्क ईमेल:</strong> <a href="mailto:contact@dainikaayam.com">contact@dainikaayam.com</a></p>
+        <p><strong>Publication:</strong> Dainik Aayam (दैनिक आयाम)</p>
+        <p><strong>Parent Organisation:</strong> Kalparyn Group</p>
+        <p><strong>Owner &amp; Editor:</strong> Akhil Kumar</p>
+        <p><strong>Location:</strong> Rewari, Haryana, India</p>
+        <p><strong>Official Email:</strong> <a href="mailto:contact@dainikaayam.com">contact@dainikaayam.com</a></p>
       </div>
     </article>
   </main>
