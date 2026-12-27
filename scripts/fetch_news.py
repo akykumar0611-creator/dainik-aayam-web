@@ -14,6 +14,7 @@ import html
 import json
 import os
 import re
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -126,35 +127,45 @@ def rewrite_in_hindi_with_groq(item: dict, api_key: str) -> dict:
         f"Original Details: {item['excerpt']}\n\n"
         'Respond strictly in valid JSON: {"title": "...", "excerpt": "..."}'
     )
-    payload = {
-        "model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.2,
-        "response_format": {"type": "json_object"},
-    }
-    req = urllib.request.Request(
-        "https://api.groq.com/openai/v1/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": USER_AGENT,
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        content = body["choices"][0]["message"]["content"]
-        parsed = json.loads(content)
-        hi_title = clean_text(parsed.get("title", ""))
-        hi_excerpt = clean_text(parsed.get("excerpt", ""))
-        if hi_title and hi_excerpt:
-            item["title"] = hi_title
-            item["excerpt"] = hi_excerpt
-            item["ai_rewritten"] = True
-    except Exception as exc:
-        print(f"[WARN] Groq rewrite skipped for {item['id']}: {exc}")
+    models_to_try = [
+        os.environ.get("GROQ_MODEL", "llama-3.1-8b-instant"),
+        "llama-3.3-70b-versatile",
+        "gemma2-9b-it",
+        "mixtral-8x7b-32768",
+    ]
+    for model_name in models_to_try:
+        payload = {
+            "model": model_name,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.2,
+            "response_format": {"type": "json_object"},
+        }
+        req = urllib.request.Request(
+            "https://api.groq.com/openai/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "User-Agent": USER_AGENT,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = body["choices"][0]["message"]["content"]
+            parsed = json.loads(content)
+            hi_title = clean_text(parsed.get("title", ""))
+            hi_excerpt = clean_text(parsed.get("excerpt", ""))
+            if hi_title and hi_excerpt:
+                item["title"] = hi_title
+                item["excerpt"] = hi_excerpt
+                item["ai_rewritten"] = True
+                time.sleep(2.0)  # Gentle pacing for free-tier rate limits
+                return item
+        except Exception as exc:
+            print(f"[WARN] Groq ({model_name}) failed for {item['id']}: {exc}")
+            time.sleep(1.0)
     return item
 
 
