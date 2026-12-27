@@ -143,12 +143,14 @@ a:hover {
   top: 0;
   z-index: 100;
   background: var(--bg-surface);
+  border-top: 3px solid #0f172a;
   border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
   backdrop-filter: blur(8px);
 }
 
 .masthead {
-  padding: 16px 0 12px;
+  padding: 18px 0 14px;
   text-align: center;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -157,7 +159,7 @@ a:hover {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .masthead-lockup {
@@ -168,19 +170,20 @@ a:hover {
 }
 
 .masthead-emblem {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex-shrink: 0;
   border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
 }
 
 .masthead-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-size: clamp(1.9rem, 4.2vw, 2.85rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
   color: var(--ink-primary);
 }
 
@@ -190,10 +193,10 @@ a:hover {
 
 .masthead-tagline {
   margin: 2px 0 0;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--ink-secondary);
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
 }
 
 .masthead-org {
@@ -201,7 +204,7 @@ a:hover {
   margin-top: 2px;
   font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: var(--accent);
   font-weight: 700;
 }
@@ -232,7 +235,7 @@ a:hover {
 
 .nav-links a {
   display: inline-block;
-  padding: 11px 12px;
+  padding: 11px 13px;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-secondary);
@@ -257,7 +260,7 @@ a:hover {
   background: transparent;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 6px 11px;
+  padding: 6px 12px;
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
@@ -278,15 +281,15 @@ a:hover {
 
 /* Main Content Layout */
 .main-section {
-  padding: 36px 0 56px;
+  padding: 40px 0 56px;
 }
 
 /* Hero Broadsheet Lead */
 .hero-lead {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 32px;
-  padding-bottom: 36px;
+  grid-template-columns: 1.48fr 1fr;
+  gap: 36px;
+  padding-bottom: 40px;
   border-bottom: 1px solid var(--border-subtle);
   align-items: start;
 }
@@ -296,11 +299,13 @@ a:hover {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
-  transition: border-color var(--transition), background-color var(--transition);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .hero-card:hover {
   border-color: var(--border-strong);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
 }
 
 .hero-media {
