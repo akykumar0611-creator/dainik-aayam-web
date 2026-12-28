@@ -1,9 +1,7 @@
 name: Daily Official News Fetch
 
 on:
-  schedule:
-    # Calm editorial cadence: 1 important Hindi story every 30 min, capped at 30/day
-    - cron: "*/30 * * * *"
+  # Automatic publishing disabled — news is uploaded manually.
   workflow_dispatch: {}
 
 permissions:
