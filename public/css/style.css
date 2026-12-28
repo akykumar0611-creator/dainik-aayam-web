@@ -493,6 +493,196 @@ a:hover {
   }
 }
 
+/* Classic Broadsheet Newspaper Front Page */
+.frontpage-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--border-strong);
+  align-items: start;
+}
+
+.lead-feature {
+  padding-right: 28px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.lead-feature .lead-image-wrap {
+  margin-bottom: 16px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+}
+
+.lead-feature .lead-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.lead-feature:hover .lead-image-wrap img {
+  transform: scale(1.015);
+}
+
+.lead-headline {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.7vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink-primary);
+}
+
+.lead-headline a:hover {
+  color: var(--accent);
+}
+
+.lead-deck {
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.lead-bullets {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.lead-bullets li {
+  margin-bottom: 4px;
+}
+
+.side-desk-header {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.wire-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wire-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wire-item:last-child {
+  border-bottom: 0;
+}
+
+.wire-cat {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  margin-bottom: 3px;
+}
+
+.wire-title {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.46;
+  color: var(--ink-primary);
+}
+
+.wire-title a:hover {
+  color: var(--accent);
+}
+
+.wire-meta {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Broad Newspaper Section Desks */
+.desk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 36px;
+  margin-top: 32px;
+}
+
+.desk-block {
+  border-top: 2px solid var(--ink-primary);
+  padding-top: 12px;
+}
+
+.desk-heading {
+  margin: 0 0 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.desk-heading span {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.desk-story {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.desk-story:last-child {
+  border-bottom: 0;
+}
+
+.desk-story h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.48;
+}
+
+.desk-story p {
+  margin: 0 0 5px;
+  font-size: 0.88rem;
+  line-height: 1.64;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 900px) {
+  .frontpage-grid,
+  .desk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-feature {
+    padding-right: 0;
+    border-right: 0;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
 .card-body {
   padding: 24px 24px 20px;
   display: flex;

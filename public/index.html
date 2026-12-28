@@ -3,31 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>दैनिक आयाम (Dainik Aayam) — भारत केंद्रित स्वतंत्र हिंदी समाचार</title>
-  <meta name="description" content="दैनिक आयाम (Dainik Aayam) — Kalparyn Group का स्वतंत्र हिंदी समाचार मंच। भारत, राजनीति, अर्थव्यवस्था, राज्य, न्यायालय, विज्ञान और विश्व की प्रमुख व तथ्यपरक खबरें।">
+  <title>दैनिक आयाम (Dainik Aayam) — हर खबर, सही संदर्भ</title>
+  <meta name="description" content="दैनिक आयाम — भारत, अर्थव्यवस्था, न्यायालय, कानून, विज्ञान, तकनीक और विश्व की प्रमुख खबरों और समसामयिकी विश्लेषण का स्वतंत्र हिंदी समाचार पत्र।">
   <link rel="canonical" href="https://dainikaayam.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="दैनिक आयाम">
-  <meta property="og:title" content="दैनिक आयाम — भारत केंद्रित स्वतंत्र हिंदी समाचार">
-  <meta property="og:description" content="Kalparyn Group का स्वतंत्र हिंदी समाचार प्रकाशन। भारत की प्रमुख खबरें और तथ्यपरक रिपोर्टिंग।">
+  <meta property="og:title" content="दैनिक आयाम — हर खबर, सही संदर्भ">
+  <meta property="og:description" content="भारत, अर्थव्यवस्था, न्यायालय, विज्ञान और विश्व की प्रमुख खबरें एवं समसामयिकी विश्लेषण।">
   <meta property="og:url" content="https://dainikaayam.com/">
-  <meta property="og:image" content="https://dainikaayam.com/images/cover-parliament.jpg">
+  <meta property="og:image" content="https://dainikaayam.com/images/cover-rbi-economy.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="दैनिक आयाम (Dainik Aayam)">
-  <meta name="twitter:description" content="भारत केंद्रित स्वतंत्र हिंदी समाचार — Kalparyn Group">
-  <meta name="twitter:image" content="https://dainikaayam.com/images/cover-parliament.jpg">
-
-  <!-- Google Fonts: Playfair Display, Libre Baskerville, Inter + Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="/css/style.css">
-
-  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,22 +26,19 @@
     "alternateName": "Dainik Aayam",
     "url": "https://dainikaayam.com/",
     "inLanguage": "hi",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Kalparyn Group"
-    }
+    "publisher": { "@type": "Organization", "name": "Kalparyn Group" }
   }
   </script>
 </head>
 <body>
 
-  <!-- Top Utility Bar -->
+  <!-- Top Edition Bar -->
   <div class="top-strip">
     <div class="container top-strip-inner">
       <div class="top-strip-meta">
         <span>सोमवार, 28 दिसंबर 2026</span>
         <span>·</span>
-        <span>दैनिक समसामयिकी अंक</span>
+        <span>दैनिक संस्करण</span>
       </div>
       <div class="top-strip-links">
         <a href="/about.html">हमारे बारे में</a>
@@ -82,11 +69,11 @@
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav-links">मेनू ☰</button>
         <ul id="primary-nav-links" class="nav-links">
           <li><a href="/" class="active">मुख्य पृष्ठ</a></li>
-          <li><a href="#news">भारत</a></li>
-          <li><a href="#news">अर्थव्यवस्था</a></li>
-          <li><a href="#news">न्यायालय व कानून</a></li>
-          <li><a href="#news">विश्व</a></li>
-          <li><a href="#news">विज्ञान व तकनीक</a></li>
+          <li><a href="#india-desk">भारत</a></li>
+          <li><a href="#economy-desk">अर्थव्यवस्था</a></li>
+          <li><a href="#law-desk">न्यायालय व कानून</a></li>
+          <li><a href="#science-desk">विज्ञान व तकनीक</a></li>
+          <li><a href="#world-desk">विश्व</a></li>
         </ul>
         <div class="nav-actions">
           <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
@@ -96,319 +83,183 @@
   </header>
 
   <main class="container main-section">
-    <!-- Category Filter & Clean Typography-First News Grid -->
-    <section id="news" aria-label="सभी प्रमुख खबरें">
-      <div class="filter-bar" role="tablist" aria-label="श्रेणी के अनुसार फ़िल्टर करें">
-        <button class="filter-btn active" type="button" data-filter="all">सभी खबरें</button>
-        <button class="filter-btn" type="button" data-filter="governance">भारत</button>
-        <button class="filter-btn" type="button" data-filter="economy">अर्थव्यवस्था</button>
-        <button class="filter-btn" type="button" data-filter="law">न्यायालय व कानून</button>
-        <button class="filter-btn" type="button" data-filter="global">विश्व</button>
-        <button class="filter-btn" type="button" data-filter="science">विज्ञान व तकनीक</button>
-      </div>
+    <!-- Classic Newspaper Front Page: Lead Story + Top Desk Wire -->
+    <section class="frontpage-grid" aria-label="मुख्य पृष्ठ">
+      <article class="lead-feature">
+        <a href="/articles/bharat-budget-purv-charcha-2027.html">
+          <div class="lead-image-wrap">
+            <img src="/images/cover-rbi-economy.jpg" width="1280" height="720" alt="केंद्रीय वित्त और बैंकिंग भवन" loading="eager">
+          </div>
+        </a>
+        <span class="kicker">मुख्य समाचार · अर्थव्यवस्था</span>
+        <h2 class="lead-headline"><a href="/articles/bharat-budget-purv-charcha-2027.html">केंद्रीय बजट 2027-28 की तैयारी: अनुच्छेद 112, राजकोषीय ढाँचा और पूँजीगत व्यय की दिशा</a></h2>
+        <p class="lead-deck">आगामी वित्त वर्ष के बजट-पूर्व परामर्श के बीच सरकारी व्यय की गुणवत्ता, राजकोषीय घाटे की सीमा और अवसंरचना निवेश का व्यापक आर्थिक विश्लेषण।</p>
+        <ul class="lead-bullets">
+          <li><strong>संवैधानिक आधार:</strong> अनुच्छेद 110, 112–117 एवं भारत की संचित निधि (266)।</li>
+          <li><strong>राजकोषीय अनुशासन:</strong> FRBM अधिनियम, 2003 के तहत घाटा नियंत्रण के प्रमुख मानक।</li>
+        </ul>
+        <div class="meta-line">
+          <a class="card-read-link" href="/articles/bharat-budget-purv-charcha-2027.html">पूरी रिपोर्ट पढ़ें →</a>
+          <span class="meta-dot">•</span>
+          <span>28 दिसंबर 2026</span>
+          <span class="meta-dot">•</span>
+          <span>6 मिनट</span>
+        </div>
+      </article>
 
-      <div class="articles-grid text-first-grid">
-        <article class="article-card text-card" data-category="economy">
-          <div class="card-body">
-            <span class="kicker">अर्थव्यवस्था</span>
-            <h3 class="card-title"><a href="/articles/gst-parishad-niyam-sarlikaran.html">GST परिषद और कर सरलीकरण: राज्यों के राजस्व व अनुपालन से जुड़े प्रमुख प्रावधान</a></h3>
-            <p class="card-excerpt">वस्तु एवं सेवा कर (GST) प्रणाली में रिटर्न दाखिल करने की सरल प्रक्रिया और इनपुट टैक्स क्रेडिट के प्रमुख नियम।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/gst-parishad-niyam-sarlikaran.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="economy">
-          <div class="card-body">
-            <span class="kicker">अर्थव्यवस्था</span>
-            <h3 class="card-title"><a href="/articles/sebi-niveshak-suraksha-disanirdesh.html">पूंजी बाजार में निवेशक सुरक्षा: SEBI के नए पारदर्शिता और निपटान मानक</a></h3>
-            <p class="card-excerpt">खुदरा निवेशकों के हितों की रक्षा के लिए भारतीय प्रतिभूति और विनिमय बोर्ड (SEBI) द्वारा निर्धारित प्रमुख नियम।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/sebi-niveshak-suraksha-disanirdesh.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="governance">
-          <div class="card-body">
-            <span class="kicker">भारत</span>
-            <h3 class="card-title"><a href="/articles/krishi-msp-fasal-bima-prakriya.html">न्यूनतम समर्थन मूल्य (MSP) और फसल बीमा: किसानों के लिए सरकारी तंत्र</a></h3>
-            <p class="card-excerpt">कृषि लागत और मूल्य आयोग (CACP) की सिफारिशों तथा प्रधानमंत्री फसल बीमा योजना के प्रमुख आधार।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/krishi-msp-fasal-bima-prakriya.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="governance">
-          <div class="card-body">
-            <span class="kicker">भारत</span>
-            <h3 class="card-title"><a href="/articles/rashtriya-shiksha-niti-nep-2020.html">राष्ट्रीय शिक्षा नीति 2020: उच्च शिक्षा व विद्यालयी पाठ्यक्रम में प्रमुख बदलाव</a></h3>
-            <p class="card-excerpt">5+3+3+4 संरचना, बहुविषयक शिक्षा और मातृभाषा में प्रारंभिक शिक्षण से जुड़े आधिकारिक बिंदु।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/rashtriya-shiksha-niti-nep-2020.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="governance">
-          <div class="card-body">
-            <span class="kicker">भारत</span>
-            <h3 class="card-title"><a href="/articles/ayushman-bharat-swasthya-suraksha.html">सार्वजनिक स्वास्थ्य तंत्र: आयुष्मान भारत और डिजिटल स्वास्थ्य मिशन का विस्तार</a></h3>
-            <p class="card-excerpt">प्राथमिक स्वास्थ्य केंद्रों के सुदृढ़ीकरण और नागरिक स्वास्थ्य अभिलेखों के डिजिटलीकरण की रूपरेखा।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/ayushman-bharat-swasthya-suraksha.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="law">
-          <div class="card-body">
-            <span class="kicker">न्यायालय व कानून</span>
-            <h3 class="card-title"><a href="/articles/supreme-court-ecourts-phase-3.html">न्यायपालिका का डिजिटलीकरण: ई-कोर्ट्स परियोजना और ऑनलाइन सुनवाई की सुविधा</a></h3>
-            <p class="card-excerpt">देशभर के न्यायालयों में कागज-रहित कार्यप्रणाली, डिजिटल केस रिकॉर्ड और नागरिकों की पहुँच।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/supreme-court-ecourts-phase-3.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="law">
-          <div class="card-body">
-            <span class="kicker">न्यायालय व कानून</span>
-            <h3 class="card-title"><a href="/articles/dpdp-act-2023-nagarik-adhikar.html">डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम 2023: नागरिकों के प्रमुख डेटा अधिकार</a></h3>
-            <p class="card-excerpt">डेटा सहमति, गोपनीयता सुरक्षा और डेटा संरक्षण बोर्ड की भूमिका से जुड़ी महत्वपूर्ण जानकारी।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/dpdp-act-2023-nagarik-adhikar.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="law">
-          <div class="card-body">
-            <span class="kicker">न्यायालय व कानून</span>
-            <h3 class="card-title"><a href="/articles/bharatiya-nyaya-sanhita-prabhav.html">आपराधिक न्याय प्रणाली में बदलाव: नई संहिताओं के प्रमुख प्रक्रियात्मक प्रावधान</a></h3>
-            <p class="card-excerpt">समयबद्ध जांच, इलेक्ट्रॉनिक साक्ष्य और पीड़ित-केंद्रित न्याय व्यवस्था के मुख्य बिंदु।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharatiya-nyaya-sanhita-prabhav.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="science">
-          <div class="card-body">
-            <span class="kicker">विज्ञान व तकनीक</span>
-            <h3 class="card-title"><a href="/articles/bharat-harit-urja-lakshya-2030.html">नवीकरणीय ऊर्जा विस्तार: सौर व पवन ऊर्जा में भारत के 2030 के राष्ट्रीय लक्ष्य</a></h3>
-            <p class="card-excerpt">गैर-जीवाश्म ईंधन आधारित विद्युत क्षमता और राष्ट्रीय हरित हाइड्रोजन मिशन की दिशा।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharat-harit-urja-lakshya-2030.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="science">
-          <div class="card-body">
-            <span class="kicker">विज्ञान व तकनीक</span>
-            <h3 class="card-title"><a href="/articles/india-semiconductor-mission-vikas.html">भारत सेमीकंडक्टर मिशन: घरेलू चिप निर्माण और इलेक्ट्रॉनिक्स आत्मनिर्भरता</a></h3>
-            <p class="card-excerpt">चिप डिज़ाइन, फैब्रिकेशन इकाइयों और कुशल मानव संसाधन विकास के लिए सरकारी नीति।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/india-semiconductor-mission-vikas.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="science">
-          <div class="card-body">
-            <span class="kicker">विज्ञान व तकनीक</span>
-            <h3 class="card-title"><a href="/articles/bharat-ai-mission-suraksha.html">इंडिया AI मिशन: सार्वजनिक सेवा, कंप्यूट क्षमता और सुरक्षित कृत्रिम बुद्धिमत्ता</a></h3>
-            <p class="card-excerpt">कृषि, स्वास्थ्य और शासन में भारतीय भाषाओं के लिए AI मॉडल विकसित करने की पहल।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharat-ai-mission-suraksha.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="global">
-          <div class="card-body">
-            <span class="kicker">विश्व</span>
-            <h3 class="card-title"><a href="/articles/un-jalvayu-parivartan-bharat-bhumika.html">वैश्विक जलवायु संवाद: संयुक्त राष्ट्र मंचों पर भारत की नीति और अपेक्षाएँ</a></h3>
-            <p class="card-excerpt">विकासशील देशों के लिए जलवायु वित्त, प्रौद्योगिकी हस्तांतरण और न्यायसंगत ऊर्जा संक्रमण।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/un-jalvayu-parivartan-bharat-bhumika.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="global">
-          <div class="card-body">
-            <span class="kicker">विश्व</span>
-            <h3 class="card-title"><a href="/articles/bharat-asean-vyapar-sambandh.html">भारत और आसियान: हिंद-प्रशांत क्षेत्र में व्यापार, संपर्क और समुद्री सहयोग</a></h3>
-            <p class="card-excerpt">दक्षिण-पूर्व एशियाई देशों के साथ भारत की एक्ट ईस्ट नीति के आर्थिक व कूटनीतिक स्तंभ।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharat-asean-vyapar-sambandh.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="governance">
-          <div class="card-body">
-            <span class="kicker">भारत</span>
-            <h3 class="card-title"><a href="/articles/bharat-rail-suraksha-kavach.html">भारतीय रेलवे आधुनिकीकरण: स्वदेशी 'कवच' सुरक्षा प्रणाली और उच्च-गति गलियारे</a></h3>
-            <p class="card-excerpt">रेल यात्रा को सुरक्षित और समयबद्ध बनाने के लिए स्वचालित ट्रेन सुरक्षा तकनीक का विस्तार।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharat-rail-suraksha-kavach.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="governance">
-          <div class="card-body">
-            <span class="kicker">भारत</span>
-            <h3 class="card-title"><a href="/articles/pm-awas-gramin-shahari-prakash.html">आवास और शहरी विकास: सभी के लिए सुरक्षित आवास योजना के मुख्य प्रावधान</a></h3>
-            <p class="card-excerpt">ग्रामीण और शहरी क्षेत्रों में पक्के आवास निर्माण हेतु प्रत्यक्ष लाभ अंतरण (DBT) की व्यवस्था।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/pm-awas-gramin-shahari-prakash.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="governance">
-          <div class="card-body">
-            <span class="kicker">भारत</span>
-            <h3 class="card-title"><a href="/articles/jal-jeevan-mission-grameen.html">जल जीवन मिशन: ग्रामीण परिवारों को सुरक्षित पेयजल आपूर्ति की संरचना</a></h3>
-            <p class="card-excerpt">हर घर नल से जल, जल गुणवत्ता परीक्षण और स्थानीय ग्राम जल समितियों की भूमिका।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/jal-jeevan-mission-grameen.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="economy">
-          <div class="card-body">
-            <span class="kicker">अर्थव्यवस्था</span>
-            <h3 class="card-title"><a href="/articles/niti-aayog-rajya-vikas-sanketak.html">नीति आयोग के विकास संकेतक: स्वास्थ्य, शिक्षा और सतत विकास में राज्यों की प्रगति</a></h3>
-            <p class="card-excerpt">SDG इंडिया इंडेक्स और आकांक्षी जिला कार्यक्रम के माध्यम से डेटा-आधारित शासन।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/niti-aayog-rajya-vikas-sanketak.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-        <article class="article-card text-card" data-category="economy">
-          <div class="card-body">
-            <span class="kicker">अर्थव्यवस्था · समसामयिकी</span>
-            <h3 class="card-title"><a href="/articles/bharat-budget-purv-charcha-2027.html">केंद्रीय बजट 2027-28 की तैयारी: बजट-पूर्व प्रक्रिया और प्रमुख आर्थिक आधार</a></h3>
-            <p class="card-excerpt">अनुच्छेद 112 के अंतर्गत वार्षिक वित्तीय विवरण तैयार करने की संवैधानिक प्रक्रिया, राजकोषीय अनुशासन और पूँजीगत व्यय की भूमिका।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharat-budget-purv-charcha-2027.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="science">
-          <div class="card-body">
-            <span class="kicker">विज्ञान व तकनीक · समसामयिकी</span>
-            <h3 class="card-title"><a href="/articles/rbi-digital-payment-suraksha-2026.html">डिजिटल भुगतान सुरक्षा और UPI की वैश्विक पहुँच: आरबीआई के प्रमुख मानक</a></h3>
-            <p class="card-excerpt">त्वरित भुगतान प्रणाली के विस्तार के साथ ग्राहक सुरक्षा, दो-चरणीय प्रमाणीकरण और सीमा-पार लेनदेन का नियामक ढाँचा।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/rbi-digital-payment-suraksha-2026.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="governance">
-          <div class="card-body">
-            <span class="kicker">भारत · समसामयिकी</span>
-            <h3 class="card-title"><a href="/articles/samvidhan-chunav-ayog-sudhar.html">निर्वाचन प्रक्रिया और मतदाता सूची का अद्यतन: निर्वाचन आयोग की संवैधानिक शक्तियाँ</a></h3>
-            <p class="card-excerpt">अनुच्छेद 324 और लोक प्रतिनिधित्व अधिनियम 1950 व 1951 के अंतर्गत स्वतंत्र व निष्पक्ष चुनावों की कानूनी व्यवस्था।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/samvidhan-chunav-ayog-sudhar.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">28 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="governance">
-          <div class="card-body">
-            <span class="kicker">भारत</span>
-            <h3 class="card-title"><a href="/articles/bharat-sansad-vidhayi-prakriya.html">भारत में कानून कैसे बनता है: संसद की विधायी प्रक्रिया</a></h3>
-            <p class="card-excerpt">साधारण विधेयक, धन विधेयक और संविधान संशोधन विधेयक के बीच संवैधानिक अंतर और प्रक्रिया।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharat-sansad-vidhayi-prakriya.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">27 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="economy">
-          <div class="card-body">
-            <span class="kicker">अर्थव्यवस्था</span>
-            <h3 class="card-title"><a href="/articles/rbi-maudrik-niti-repo-dar.html">रेपो दर और मौद्रिक नीति समिति: मुद्रास्फीति व ब्याज दरों का गणित</a></h3>
-            <p class="card-excerpt">रेपो दर में परिवर्तन का सीधा असर बैंकों, ऋण दरों और अर्थव्यवस्था में तरलता पर कैसे पड़ता है।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/rbi-maudrik-niti-repo-dar.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">27 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="law">
-          <div class="card-body">
-            <span class="kicker">न्यायालय व कानून</span>
-            <h3 class="card-title"><a href="/articles/samvidhan-nyayik-samiksha.html">संविधान में न्यायिक समीक्षा: अनुच्छेद 13, 32 और मूल ढाँचा</a></h3>
-            <p class="card-excerpt">मौलिक अधिकारों की रक्षा और संवैधानिक मर्यादा बनाए रखने वाले प्रमुख प्रावधानों का विश्लेषण।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/samvidhan-nyayik-samiksha.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">27 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="global">
-          <div class="card-body">
-            <span class="kicker">विश्व</span>
-            <h3 class="card-title"><a href="/articles/bharat-vaishvik-vyapar-wto.html">विश्व व्यापार संगठन (WTO) के नियम और भारत की व्यापार नीति</a></h3>
-            <p class="card-excerpt">बहुपक्षीय व्यापार समझौते, शुल्क सीमाएँ और विकासशील देशों के लिए विशेष प्रावधान।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharat-vaishvik-vyapar-wto.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">27 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="article-card text-card" data-category="science">
-          <div class="card-body">
-            <span class="kicker">विज्ञान व तकनीक</span>
-            <h3 class="card-title"><a href="/articles/bharat-antariksh-isro-mission.html">भारत का अंतरिक्ष कार्यक्रम: प्रक्षेपण यान, उपग्रह और सार्वजनिक उपयोगिता</a></h3>
-            <p class="card-excerpt">पीएसएलवी से लेकर जीएसएलवी और आधुनिक पृथ्वी अवलोकन उपग्रहों की तकनीकी व नागरिक भूमिका।</p>
-            <div class="card-footer-row">
-              <a class="card-read-link" href="/articles/bharat-antariksh-isro-mission.html">पूरी खबर पढ़ें →</a>
-              <span class="meta-line">27 दिसंबर 2026</span>
-            </div>
-          </div>
-        </article>
-      </div>
+      <aside aria-label="आज के प्रमुख विषय">
+        <h2 class="side-desk-header">आज के प्रमुख विषय</h2>
+        <ul class="wire-list">
+          <li class="wire-item">
+            <span class="wire-cat">विज्ञान व तकनीक</span>
+            <h3 class="wire-title"><a href="/articles/rbi-digital-payment-suraksha-2026.html">डिजिटल भुगतान सुरक्षा और UPI की वैश्विक पहुँच: RBI के नए मानक</a></h3>
+            <span class="wire-meta">28 दिसंबर 2026 • 6 मिनट</span>
+          </li>
+          <li class="wire-item">
+            <span class="wire-cat">भारत · संवैधानिक व्यवस्था</span>
+            <h3 class="wire-title"><a href="/articles/samvidhan-chunav-ayog-sudhar.html">मतदाता सूची अद्यतन और निर्वाचन सुधार: अनुच्छेद 324 की शक्तियाँ</a></h3>
+            <span class="wire-meta">28 दिसंबर 2026 • 6 मिनट</span>
+          </li>
+          <li class="wire-item">
+            <span class="wire-cat">न्यायालय व कानून</span>
+            <h3 class="wire-title"><a href="/articles/dpdp-act-2023-nagarik-adhikar.html">DPDP Act 2023: डिजिटल युग में नागरिकों के डेटा व गोपनीयता अधिकार</a></h3>
+            <span class="wire-meta">28 दिसंबर 2026 • 6 मिनट</span>
+          </li>
+          <li class="wire-item">
+            <span class="wire-cat">अर्थव्यवस्था</span>
+            <h3 class="wire-title"><a href="/articles/gst-parishad-niyam-sarlikaran.html">GST परिषद और कर सरलीकरण: अनुच्छेद 279A व राज्यों का राजस्व</a></h3>
+            <span class="wire-meta">28 दिसंबर 2026 • 6 मिनट</span>
+          </li>
+          <li class="wire-item">
+            <span class="wire-cat">विश्व व कूटनीति</span>
+            <h3 class="wire-title"><a href="/articles/bharat-asean-vyapar-sambandh.html">भारत और आसियान: एक्ट ईस्ट नीति और हिंद-प्रशांत में व्यापारिक संपर्क</a></h3>
+            <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+          </li>
+        </ul>
+      </aside>
     </section>
 
+    <!-- Broad Newspaper Section Desks (No Monotonous Card Wall) -->
+    <div class="desk-grid">
+      <section id="india-desk" class="desk-block" aria-label="भारत">
+        <h2 class="desk-heading">भारत <span>India &amp; Governance</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/krishi-msp-fasal-bima-prakriya.html">न्यूनतम समर्थन मूल्य (MSP) और फसल बीमा: कृषि सुरक्षा नीति का विश्लेषण</a></h3>
+          <p>CACP लागत सूत्र (A2, A2+FL, C2) और PMFBY के अंतर्गत किसानों के लिए आर्थिक सुरक्षा।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/rashtriya-shiksha-niti-nep-2020.html">राष्ट्रीय शिक्षा नीति 2020: उच्च शिक्षा व पाठ्यक्रम में प्रमुख बदलाव</a></h3>
+          <p>5+3+3+4 संरचना, बहुविषयक अध्ययन और मातृभाषा शिक्षण से जुड़े मुख्य बिंदु।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/ayushman-bharat-swasthya-suraksha.html">आयुष्मान भारत और डिजिटल स्वास्थ्य मिशन: सार्वभौमिक स्वास्थ्य कवरेज</a></h3>
+          <p>₹5 लाख का कैशलेस कवच, आयुष्मान आरोग्य मंदिर और ABHA डिजिटल रिकॉर्ड।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/bharat-rail-suraksha-kavach.html">भारतीय रेलवे आधुनिकीकरण: स्वदेशी 'कवच' सुरक्षा प्रणाली</a></h3>
+          <p>SIL-4 मानक वाली स्वचालित ट्रेन सुरक्षा तकनीक और क्षमता विस्तार।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/jal-jeevan-mission-grameen.html">जल जीवन मिशन: ग्रामीण पेयजल सुरक्षा और सामुदायिक स्वामित्व</a></h3>
+          <p>BIS IS 10500 गुणवत्ता मानक, स्रोत स्थायित्व और ग्राम जल समितियों की भूमिका।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/pm-awas-gramin-shahari-prakash.html">आवास नीति: ग्रामीण व शहरी क्षेत्रों में सुरक्षित आवास और DBT</a></h3>
+          <p>प्रत्यक्ष लाभ अंतरण, जियो-टैगिंग निगरानी और आपदा-रोधी निर्माण मानक।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+      </section>
+
+      <section id="economy-desk" class="desk-block" aria-label="अर्थव्यवस्था">
+        <h2 class="desk-heading">अर्थव्यवस्था <span>Economy &amp; Policy</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/sebi-niveshak-suraksha-disanirdesh.html">पूँजी बाजार में निवेशक सुरक्षा: SEBI की शक्तियाँ और T+1 निपटान</a></h3>
+          <p>SEBI अधिनियम 1992, ASBA और SCORES शिकायत निवारण प्रणाली का विश्लेषण।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/niti-aayog-rajya-vikas-sanketak.html">नीति आयोग और डेटा-आधारित शासन: SDG इंडिया इंडेक्स व संघवाद</a></h3>
+          <p>आकांक्षी जिला कार्यक्रम, बहुआयामी गरीबी सूचकांक और राज्यों की प्रगति।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/rbi-maudrik-niti-repo-dar.html">रेपो दर और मौद्रिक नीति समिति: मुद्रास्फीति व ब्याज दरों का गणित</a></h3>
+          <p>RBI अधिनियम के अंतर्गत 4% (±2%) लक्ष्य के साथ मौद्रिक नीति के निर्णय।</p>
+          <span class="wire-meta">27 दिसंबर 2026</span>
+        </article>
+      </section>
+
+      <section id="law-desk" class="desk-block" aria-label="न्यायालय व कानून">
+        <h2 class="desk-heading">न्यायालय व कानून <span>Courts &amp; Law</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/bharatiya-nyaya-sanhita-prabhav.html">नई आपराधिक न्याय संहिताएँ: BNS, BNSS और BSA 2023 के मुख्य प्रावधान</a></h3>
+          <p>Zero FIR, इलेक्ट्रॉनिक साक्ष्य और समयबद्ध न्याय प्रक्रिया से जुड़े प्रमुख बदलाव।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/supreme-court-ecourts-phase-3.html">न्यायपालिका का डिजिटलीकरण: ई-कोर्ट्स परियोजना और न्याय तक पहुँच</a></h3>
+          <p>राष्ट्रीय न्यायिक डेटा ग्रिड (NJDG), कागज-रहित अदालतें और वर्चुअल सुनवाई।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/samvidhan-nyayik-samiksha.html">संविधान में न्यायिक समीक्षा: अनुच्छेद 13, 32 और मूल ढाँचा</a></h3>
+          <p>मौलिक अधिकारों की रक्षा और संवैधानिक संतुलन में उच्चतम न्यायालय की भूमिका।</p>
+          <span class="wire-meta">27 दिसंबर 2026</span>
+        </article>
+      </section>
+
+      <section id="science-desk" class="desk-block" aria-label="विज्ञान व तकनीक">
+        <h2 class="desk-heading">विज्ञान व तकनीक <span>Science &amp; Tech</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/bharat-harit-urja-lakshya-2030.html">भारत का हरित ऊर्जा संक्रमण: 2030 के लक्ष्य और ऊर्जा भंडारण</a></h3>
+          <p>500 GW गैर-जीवाश्म क्षमता, हरित हाइड्रोजन मिशन और नेट-ज़ीरो रोडमैप।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/india-semiconductor-mission-vikas.html">भारत सेमीकंडक्टर मिशन: घरेलू चिप पारिस्थितिकी तंत्र</a></h3>
+          <p>फैब्रिकेशन इकाइयाँ, DLI योजना और वैश्विक आपूर्ति श्रृंखला में भारत की भूमिका।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/bharat-ai-mission-suraksha.html">इंडिया AI मिशन: स्वदेशी कंप्यूट क्षमता और जिम्मेदार AI शासन</a></h3>
+          <p>भारतीय भाषाओं के मॉडल, साझा GPU संसाधन और सुरक्षित AI के मानक।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+      </section>
+
+      <section id="world-desk" class="desk-block" aria-label="विश्व">
+        <h2 class="desk-heading">विश्व <span>World &amp; Diplomacy</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/un-jalvayu-parivartan-bharat-bhumika.html">वैश्विक जलवायु संवाद (UNFCCC): भारत के सिद्धांत और जलवायु वित्त</a></h3>
+          <p>CBDR सिद्धांत, पेरिस समझौता और विकासशील देशों की अपेक्षाएँ।</p>
+          <span class="wire-meta">28 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/bharat-vaishvik-vyapar-wto.html">विश्व व्यापार संगठन (WTO) के नियम और भारत की व्यापार नीति</a></h3>
+          <p>बहुपक्षीय व्यापार समझौते, MFN सिद्धांत और खाद्य सुरक्षा के प्रावधान।</p>
+          <span class="wire-meta">27 दिसंबर 2026</span>
+        </article>
+      </section>
+
+      <section class="desk-block" aria-label="संसद व अंतरिक्ष">
+        <h2 class="desk-heading">प्रमुख संदर्भ <span>Key Reference</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/bharat-sansad-vidhayi-prakriya.html">भारत में कानून कैसे बनता है: संसद की विधायी प्रक्रिया</a></h3>
+          <p>साधारण विधेयक, धन विधेयक (110) और संविधान संशोधन (368) की प्रक्रिया।</p>
+          <span class="wire-meta">27 दिसंबर 2026</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/bharat-antariksh-isro-mission.html">भारत का अंतरिक्ष कार्यक्रम: प्रक्षेपण यान और सार्वजनिक उपयोगिता</a></h3>
+          <p>PSLV, GSLV, LVM3 और नागरिक सेवाओं में उपग्रहों की भूमिका।</p>
+          <span class="wire-meta">27 दिसंबर 2026</span>
+        </article>
+      </section>
+    </div>
   </main>
 
   <!-- Centered Editorial Statement Band -->
