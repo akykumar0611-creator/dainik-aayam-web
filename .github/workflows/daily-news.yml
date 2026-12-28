@@ -2,8 +2,8 @@ name: Daily Official News Fetch
 
 on:
   schedule:
-    # Runs every 20 minutes — publishes 1 article per run, up to DAILY_LIMIT=20/day
-    - cron: "*/20 * * * *"
+    # Calm editorial cadence: 1 important Hindi story every 30 min, capped at 30/day
+    - cron: "*/30 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -21,9 +21,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch official primary-source news (1 every 20 min, no daily cap)
+      - name: Fetch official primary-source news (1 per run, max 30/day)
         env:
-          DAILY_LIMIT: "0"
+          DAILY_LIMIT: "30"
           MAX_PER_RUN: "1"
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python3 scripts/fetch_news.py
