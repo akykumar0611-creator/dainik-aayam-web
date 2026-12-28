@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>दैनिक आयाम (Dainik Aayam) — हर खबर, सही संदर्भ</title>
-  <meta name="description" content="दैनिक आयाम — भारत केंद्रित स्वतंत्र हिंदी समाचार। संसद, अर्थव्यवस्था, न्यायालय, विज्ञान और नीतिगत निर्णयों की तथ्यपरक रिपोर्ट।">
+  <meta name="description" content="दैनिक आयाम — भारत केंद्रित स्वतंत्र हिंदी समाचार पत्र। संसद, अर्थव्यवस्था, न्यायालय, विज्ञान, रक्षा, खेल और विश्व की प्रमुख तथ्यपरक खबरें।">
   <link rel="canonical" href="https://dainikaayam.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
@@ -69,9 +69,12 @@
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav-links">मेनू ☰</button>
         <ul id="primary-nav-links" class="nav-links">
           <li><a href="/" class="active">मुख्य पृष्ठ</a></li>
-          <li><a href="/about.html">हमारे बारे में</a></li>
-          <li><a href="/editorial-policy.html">संपादकीय नीति</a></li>
-          <li><a href="/contact.html">संपर्क</a></li>
+          <li><a href="#india-desk">भारत</a></li>
+          <li><a href="#economy-desk">अर्थव्यवस्था</a></li>
+          <li><a href="#law-desk">संसद व कानून</a></li>
+          <li><a href="#science-desk">विज्ञान व रक्षा</a></li>
+          <li><a href="#world-desk">विश्व</a></li>
+          <li><a href="#sports-desk">खेल</a></li>
         </ul>
         <div class="nav-actions">
           <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
@@ -81,8 +84,8 @@
   </header>
 
   <main class="container main-section">
-    <!-- Clean 4-Article Daily India Edition Front Page -->
-    <section class="frontpage-grid" aria-label="आज का 4-लेख भारत संस्करण">
+    <!-- Classic Newspaper Front Page: Lead Story + Top Desk Wire -->
+    <section class="frontpage-grid" aria-label="मुख्य पृष्ठ">
       <article class="lead-feature">
         <a href="/articles/constitution-107th-amendment-act-2026.html">
           <div class="lead-image-wrap">
@@ -93,7 +96,7 @@
         <h2 class="lead-headline"><a href="/articles/constitution-107th-amendment-act-2026.html">107वाँ संविधान संशोधन अधिनियम, 2026: 50% सीट वृद्धि, परिसीमन और 33% महिला आरक्षण लागू</a></h2>
         <p class="lead-deck">14 राज्य विधानमंडलों के अनुमोदन के बाद राष्ट्रपति द्रौपदी मुर्मू ने 12 दिसंबर 2026 को ऐतिहासिक संवैधानिक संशोधन पैकेज को स्वीकृति प्रदान की।</p>
         <ul class="lead-bullets">
-          <li><strong>सीट सीमाएँ:</strong> लोकसभा 550 से बढ़कर 850 | राज्य विधानसभाएँ 500 से बढ़कर 650।</li>
+          <li><strong>सीट सीमाएँ:</strong> लोकसभा 550 → 850 | राज्य विधानसभाएँ 500 → 650।</li>
           <li><strong>मुख्य प्रावधान:</strong> अनुच्छेद 81, 170, 332 व 334A में संशोधन; अंतर-राज्यीय फ्रीज 2051 तक।</li>
         </ul>
         <div class="meta-line">
@@ -101,41 +104,143 @@
           <span class="meta-dot">•</span>
           <span>28 दिसंबर 2026</span>
           <span class="meta-dot">•</span>
-          <span>6 मिनट</span>
+          <span>9 मिनट</span>
         </div>
       </article>
 
-      <aside aria-label="आज की अन्य 3 प्रमुख रिपोर्ट">
+      <aside aria-label="आज के प्रमुख समाचार">
         <h2 class="side-desk-header">आज के प्रमुख समाचार</h2>
         <ul class="wire-list">
           <li class="wire-item">
             <span class="wire-cat">अर्थव्यवस्था · मौद्रिक नीति</span>
             <h3 class="wire-title"><a href="/articles/rbi-mpc-repo-rate-december-2026.html">RBI MPC दिसंबर 2026: रेपो दर 50 bps बढ़कर 6.00%, FY27 का GDP अनुमान 7.5%</a></h3>
-            <p class="brief-excerpt">SDF 5.75%, MSF व बैंक दर 6.25%; अक्टूबर CPI मुद्रास्फीति 6.1% पहुँचने के बाद 5–1 से निर्णय।</p>
-            <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+            <span class="wire-meta">28 दिसंबर 2026 • 8 मिनट</span>
           </li>
           <li class="wire-item">
             <span class="wire-cat">विज्ञान व तकनीक · ISRO</span>
             <h3 class="wire-title"><a href="/articles/isro-gaganyaan-g1-cmus-test-2026.html">गगनयान G1 मिशन: ISRO ने क्रू मॉड्यूल अपराइटिंग सिस्टम (CMUS) का सफल परीक्षण किया</a></h3>
-            <p class="brief-excerpt">6 टन क्रू मॉड्यूल को सुरक्षित सीधा रखने वाली प्रणाली व श्योपुर में मुख्य पैराशूट का सत्यापन पूरा।</p>
-            <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+            <span class="wire-meta">28 दिसंबर 2026 • 7 मिनट</span>
+          </li>
+          <li class="wire-item">
+            <span class="wire-cat">अर्थव्यवस्था · निवेश नीति</span>
+            <h3 class="wire-title"><a href="/articles/model-bit-4-0-cabinet-2026.html">मॉडल द्विपक्षीय निवेश संधि (BIT) 4.0: FDI और विवाद समाधान का नया ढाँचा</a></h3>
+            <span class="wire-meta">28 दिसंबर 2026 • 6 मिनट</span>
+          </li>
+          <li class="wire-item">
+            <span class="wire-cat">संसद व कानून · GST</span>
+            <h3 class="wire-title"><a href="/articles/parliament-winter-session-2026-gst-bills.html">शीतकालीन सत्र 2026: 57वीं GST परिषद पर CGST, IGST और UTGST संशोधन विधेयक</a></h3>
+            <span class="wire-meta">28 दिसंबर 2026 • 6 मिनट</span>
           </li>
           <li class="wire-item">
             <span class="wire-cat">भारत · केंद्रीय मंत्रिमंडल</span>
-            <h3 class="wire-title"><a href="/articles/cabinet-decisions-sagarmala-2-december-2026.html">मंत्रिमंडल निर्णय: ₹8,872 करोड़ की सागरमाला 2.0 और 2027 के लिए कोपरा MSP स्वीकृत</a></h3>
-            <p class="brief-excerpt">तटीय अवसंरचना, ओडिशा रेल लाइनें, NH-65 6-लेनिंग और विरासत PPP नीति को हरी झंडी।</p>
-            <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+            <h3 class="wire-title"><a href="/articles/cabinet-decisions-sagarmala-2-december-2026.html">₹8,872 करोड़ की सागरमाला 2.0 और 2027 के लिए कोपरा MSP स्वीकृत</a></h3>
+            <span class="wire-meta">28 दिसंबर 2026 • 7 मिनट</span>
           </li>
         </ul>
       </aside>
     </section>
+
+    <!-- Full 20-Article Newspaper Section Desks -->
+    <div class="desk-grid">
+      <section id="india-desk" class="desk-block" aria-label="भारत">
+        <h2 class="desk-heading">भारत <span>India &amp; Governance</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/delhi-special-provisions-bill-2026.html">दिल्ली विशेष प्रावधान संशोधन विधेयक, 2026: 31 दिसंबर 2030 तक संरक्षण विस्तार</a></h3>
+          <p>21 दिसंबर 2026 को लोकसभा में प्रस्तुत विधेयक से अनधिकृत कॉलोनियों को चार वर्ष की अतिरिक्त राहत।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/mann-ki-baat-141-december-2026.html">'मन की बात' 141वाँ संस्करण (27 दिसंबर 2026): राष्ट्रीय उपलब्धियों का उल्लेख</a></h3>
+          <p>प्रधानमंत्री ने वर्ष 2026 की प्रमुख वैज्ञानिक, सामाजिक और सांस्कृतिक उपलब्धियों को रेखांकित किया।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 4 मिनट</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/veer-bal-diwas-2026-bharat-mandapam.html">वीर बाल दिवस 2026: भारत मंडपम में राष्ट्रीय कार्यक्रम व ऐतिहासिक महत्व</a></h3>
+          <p>26 दिसंबर 2026 को महिला एवं बाल विकास मंत्रालय द्वारा साहिबजादों की स्मृति में आयोजन।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/pm-rashtriya-bal-puraskar-2026.html">प्रधानमंत्री राष्ट्रीय बाल पुरस्कार 2026: राष्ट्रपति द्वारा युवा प्रतिभाओं का सम्मान</a></h3>
+          <p>वीरता, नवाचार, विज्ञान, खेल और समाज सेवा में उत्कृष्ट योगदान के लिए सर्वोच्च बाल सम्मान।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 4 मिनट</span>
+        </article>
+      </section>
+
+      <section id="economy-desk" class="desk-block" aria-label="अर्थव्यवस्था">
+        <h2 class="desk-heading">अर्थव्यवस्था <span>Economy &amp; Industry</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/banking-corporate-governance-bill-2026.html">बैंकिंग कॉर्पोरेट गवर्नेंस सुधार विधेयक, 2026: सार्वजनिक बैंकों का नया रोडमैप</a></h3>
+          <p>बैंकिंग कंपनीज अधिनियम और SBI अधिनियम में संशोधन कर बोर्ड संचालन को आधुनिक बनाने की पहल।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/corporate-laws-amendment-bill-2026.html">कॉर्पोरेट कानून संशोधन विधेयक, 2026: कंपनी अधिनियम व LLP अनुपालन सरलीकरण</a></h3>
+          <p>प्रक्रियात्मक अपराधों को अपराध-मुक्त करने और छोटी कंपनियों की सीमा बढ़ाने के प्रस्ताव।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/india-defence-tech-unicorn-2026.html">2026 में भारत का डिफेंस-टेक उद्योग: पहला यूनिकॉर्न और निजी क्षेत्र का उभार</a></h3>
+          <p>Raphe mPhibr यूनिकॉर्न बना; Tonbo Imaging और Sagar Defence सार्वजनिक बाजार में पहुँचे।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+      </section>
+
+      <section id="science-desk" class="desk-block" aria-label="विज्ञान व रक्षा">
+        <h2 class="desk-heading">विज्ञान, रक्षा व तकनीक <span>Science &amp; Defence</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/tdb-dst-rdi-23-projects-december-2026.html">TDB-DST ने RDI के दूसरे कोहोर्ट में 23 नई तकनीकी परियोजनाओं की घोषणा की</a></h3>
+          <p>24 दिसंबर 2026 को स्वदेशी अनुसंधान और नवाचार को उद्योग से जोड़ने की नई पहल।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/national-military-drone-hub-2026.html">राष्ट्रीय सैन्य ड्रोन हब का शुभारंभ (13 दिसंबर 2026): रक्षा विनिर्माण में आत्मनिर्भरता</a></h3>
+          <p>स्वदेशी ड्रोन डिज़ाइन, परीक्षण और विनिर्माण को जोड़ने वाला एकीकृत केंद्र।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/drdl-hyderabad-wind-tunnel-2026.html">DRDL हैदराबाद में दो अत्याधुनिक विंड टनल और मिसाइल स्टार्ट-अप विलेज का उद्घाटन</a></h3>
+          <p>7 दिसंबर 2026 को स्वदेशी मिसाइल परीक्षण क्षमताओं का महत्वपूर्ण विस्तार।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+        <article class="desk-story">
+          <h3><a href="/articles/dst-quantum-technologies-2026.html">DST वर्षांत समीक्षा 2026: क्वांटम प्रौद्योगिकी हब की दिशा में भारत की प्रगति</a></h3>
+          <p>राष्ट्रीय क्वांटम मिशन के चार थीमेटिक हब और वैज्ञानिक अनुसंधान उपलब्धियाँ।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+      </section>
+
+      <section id="law-desk" class="desk-block" aria-label="संसद व कानून">
+        <h2 class="desk-heading">संसद व कानून <span>Parliament &amp; Law</span></h2>
+        <article class="desk-story">
+          <h3><a href="/articles/national-anti-doping-amendment-bill-2026.html">राष्ट्रीय डोपिंग-रोधी (संशोधन) विधेयक, 2026: WADA संहिता 2027 से संरेखण</a></h3>
+          <p>21 दिसंबर 2026 को लोकसभा में प्रस्तुत विधेयक से स्वच्छ खेल प्रतिस्पर्धा को कानूनी बल।</p>
+          <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+        </article>
+        <section id="world-desk" style="margin-top:24px; padding-top:16px; border-top:2px solid var(--ink-primary);" aria-label="विश्व">
+          <h2 class="desk-heading">विश्व <span>India &amp; World</span></h2>
+          <article class="desk-story">
+            <h3><a href="/articles/india-eu-leaders-brussels-2026.html">भारत–यूरोपीय संघ नेताओं की बैठक, ब्रुसेल्स (16–17 दिसंबर 2026)</a></h3>
+            <p>व्यापार, स्वच्छ ऊर्जा और सुरक्षित आपूर्ति श्रृंखला सहयोग पर संयुक्त निष्कर्ष।</p>
+            <span class="wire-meta">28 दिसंबर 2026 • 5 मिनट</span>
+          </article>
+        </section>
+        <section id="sports-desk" style="margin-top:24px; padding-top:16px; border-top:2px solid var(--ink-primary);" aria-label="खेल">
+          <h2 class="desk-heading">खेल <span>Sports</span></h2>
+          <article class="desk-story">
+            <h3><a href="/articles/india-vs-sri-lanka-3rd-t20i-2026.html">भारत बनाम श्रीलंका, तीसरा T20I (27 दिसंबर 2026, पुणे): प्रमुख आँकड़े और पुरस्कार</a></h3>
+            <p>वैभव सूर्यवंशी प्लेयर ऑफ द मैच और ईशान किशन प्लेयर ऑफ द सीरीज़ रहे।</p>
+            <span class="wire-meta">28 दिसंबर 2026 • 4 मिनट</span>
+          </article>
+        </section>
+      </section>
+    </div>
   </main>
 
   <!-- Centered Editorial Statement Band -->
   <section class="statement-band" aria-label="संपादकीय पहचान">
     <div class="container">
       <p class="statement-quote">“हर खबर, सही संदर्भ।”</p>
-      <p class="statement-text">दैनिक आयाम (dainikaayam.com) एक स्वतंत्र हिंदी समाचार प्रकाशन है। हम भारत, संसद, अर्थव्यवस्था, न्यायालय, विज्ञान और नीतिगत निर्णयों को आधिकारिक प्राथमिक स्रोतों के आधार पर स्पष्ट रूप से प्रस्तुत करते हैं।</p>
+      <p class="statement-text">दैनिक आयाम (dainikaayam.com) एक स्वतंत्र हिंदी समाचार प्रकाशन है। हम भारत, संसद, अर्थव्यवस्था, न्यायालय, विज्ञान, रक्षा और नीतिगत निर्णयों को आधिकारिक प्राथमिक स्रोतों के आधार पर स्पष्ट रूप से प्रस्तुत करते हैं।</p>
     </div>
   </section>
 
