@@ -331,14 +331,16 @@ a:hover {
 
 .kicker {
   display: inline-block;
-  font-size: 0.76rem;
+  align-self: flex-start;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 2px 8px;
-  border-radius: 2px;
-  margin-bottom: 10px;
-  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+  width: fit-content;
 }
 
 .hero-title {
@@ -454,29 +456,45 @@ a:hover {
 .articles-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 22px;
 }
 
 .article-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-radius: 4px;
   display: flex;
   flex-direction: column;
-  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
 .article-card:hover {
   background: var(--bg-hover);
   border-color: var(--border-strong);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
   transform: translateY(-2px);
 }
 
 .text-card {
-  border-left: 3px solid var(--accent);
+  border-left: 1px solid var(--border-subtle);
+  border-top: 2px solid transparent;
+}
+
+.text-card:hover {
+  border-left-color: var(--border-strong);
+  border-top-color: var(--accent);
+}
+
+/* Give the first 2 latest stories a wider, calm magazine hierarchy on desktop */
+@media (min-width: 981px) {
+  .articles-grid.text-first-grid .article-card:nth-child(1),
+  .articles-grid.text-first-grid .article-card:nth-child(2) {
+    border-top: 3px solid var(--accent);
+  }
 }
 
 .card-body {
-  padding: 22px 22px 20px;
+  padding: 24px 24px 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -485,23 +503,23 @@ a:hover {
 .card-title {
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: 1.16rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--ink-primary);
 }
 
 .card-excerpt {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-size: 0.91rem;
   color: var(--ink-secondary);
-  line-height: 1.7;
+  line-height: 1.72;
   flex: 1;
 }
 
 .text-card .meta-line {
-  padding-top: 12px;
-  border-top: 1px solid var(--border-subtle);
+  padding-top: 0;
+  border-top: 0;
 }
 
 /* Mandate Strip */
