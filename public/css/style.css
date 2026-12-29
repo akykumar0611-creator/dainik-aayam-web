@@ -19,9 +19,9 @@
   --gold-light: #c9a25b;
   --navy: #0b0f17;
 
-  --font-display: "Playfair Display", "Noto Serif Devanagari", Georgia, serif;
-  --font-serif: "Libre Baskerville", "Noto Serif Devanagari", Georgia, serif;
-  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-display: "Noto Serif Devanagari", "Playfair Display", Georgia, serif;
+  --font-serif: "Noto Serif Devanagari", "Libre Baskerville", Georgia, serif;
+  --font-sans: "Noto Sans Devanagari", "Inter", system-ui, -apple-system, sans-serif;
 
   --max-width: 1180px;
   --reading-width: 740px;
