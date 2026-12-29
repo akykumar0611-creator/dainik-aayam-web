@@ -23,6 +23,6 @@ npx wrangler dev
 3. Once verified live on `*.workers.dev`, detach `dainikaayam.com` from the old `dainik-aayam` Worker and attach it as a Custom Domain on `dainik-aayam-web`.
 
 ## Contact & Grievance
-- **Owner & Grievance Officer:** Akhil Kumar · Owner & Editor
-- **Location:** Rewari, Haryana, India
+- **Owner & Grievance Officer:** Editorial & Grievance Desk
+- **Location:** India
 - **Email:** `contact@dainikaayam.com`
